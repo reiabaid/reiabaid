@@ -1,5 +1,5 @@
 <div align="center">
-  <img width="100%" src="assets/banner.svg" alt="Reia Baid - i like building things that solve real problems, or at least try to" />
+  <img width="100%" src="assets/banner.svg" alt="Reia Baid - i like to build things" />
 </div>
 
 <br />
@@ -19,16 +19,16 @@
     <td width="50%" height="105" valign="top">
       <b><a href="https://github.com/reiabaid/cuda-vision-pipeline">cuda-vision-pipeline</a></b>
       <br />
-      cuda image kernels, bit-exact vs opencv, ~88% of peak memory bandwidth.
+      cuda image kernels, checked against opencv. grayscale reaches 95.9% of peak memory bandwidth.
       <br /><br />
       <sub>CUDA · C++ · OpenCV · Nsight</sub>
     </td>
     <td width="50%" height="105" valign="top">
-      <b><a href="https://github.com/reiabaid/temporal-engine">temporal-engine</a></b>
+      <b><a href="https://github.com/reiabaid/falter">falter</a></b>
       <br />
-      deterministic time engine + mcp server, so llm agents never lose track of time. 360 tests.
+      finds real weaknesses in image classifiers and measures how many are false alarms.
       <br /><br />
-      <sub>Python · MCP · event sourcing</sub>
+      <sub>Python · computer vision</sub>
     </td>
   </tr>
   <tr>
@@ -38,6 +38,22 @@
       explainable npm risk scanner - a model scores packages 0 to 1, SHAP shows why. cli, web app, github action.
       <br /><br />
       <sub>Python · scikit-learn · SHAP · FastAPI</sub>
+    </td>
+    <td width="50%" height="105" valign="top">
+      <b><a href="https://github.com/reiabaid/lora-check">lora-check</a></b>
+      <br />
+      did a LoRA fine-tune survive merging and 4-bit quantization? checking it directly.
+      <br /><br />
+      <sub>Python · LoRA · Qwen</sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" height="105" valign="top">
+      <b><a href="https://github.com/reiabaid/temporal-engine">temporal-engine</a></b>
+      <br />
+      deterministic time engine + mcp server, so llm agents never lose track of time. 360 tests.
+      <br /><br />
+      <sub>Python · MCP · event sourcing</sub>
     </td>
     <td width="50%" height="105" valign="top">
       <b><a href="https://lock-in-livid-nine.vercel.app/">Lock-In</a></b>
@@ -71,30 +87,25 @@
 ### `03` / stack
 
 <div align="center">
-  <a href="https://skillicons.dev">
-    <img src="https://skillicons.dev/icons?i=python,java,cpp,cuda,js,ts,pytorch,opencv,fastapi,react,postgres,mongodb,docker,aws,git,githubactions&perline=8" />
-  </a>
+  <img width="100%" src="assets/stack.svg" alt="python, java, javascript, go, opencv, yolo, rag, fastapi, react, postgresql, mysql, mongodb, docker, cloudflare, git, github actions" />
 </div>
 
 ### `04` / activity
 
 <div align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://github-readme-activity-graph.vercel.app/graph?username=reiabaid&bg_color=0d1117&color=8b949e&line=fb923c&point=fde8c8&area=true&area_color=f59e0b&hide_border=true" />
-    <img src="https://github-readme-activity-graph.vercel.app/graph?username=reiabaid&bg_color=ffffff&color=57606a&line=ea8a3c&point=1f2328&area=true&area_color=f2b267&hide_border=true" />
-  </picture>
+  <img width="100%" src="assets/activity.svg" alt="contributions over the last 6 months" />
 </div>
 
 ### `05` / stats
 
 <div align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://github-readme-stats.vercel.app/api?username=reiabaid&show_icons=true&hide_border=true&count_private=true&bg_color=0d1117&title_color=fb923c&text_color=c9d1d9&icon_color=84a98c" />
-    <img height="165" src="https://github-readme-stats.vercel.app/api?username=reiabaid&show_icons=true&hide_border=true&count_private=true" />
+    <source media="(prefers-color-scheme: dark)" srcset="https://github-readme-stats.vercel.app/api?username=reiabaid&hide_rank=true&show_icons=true&hide_border=true&count_private=true&bg_color=0b1420&title_color=f4abb8&text_color=c9d1d9&icon_color=b4c6d8" />
+    <img height="165" src="https://github-readme-stats.vercel.app/api?username=reiabaid&hide_rank=true&show_icons=true&hide_border=true&count_private=true" />
   </picture>
   &nbsp;&nbsp;&nbsp;
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://streak-stats.demolab.com?user=reiabaid&background=0d1117&ring=fb923c&fire=f59e0b&currStreakLabel=84a98c&sideLabels=8b949e&dates=8b949e&currStreakNum=e6e6e6&sideNums=e6e6e6&hide_border=true" />
+    <source media="(prefers-color-scheme: dark)" srcset="https://streak-stats.demolab.com?user=reiabaid&background=0b1420&ring=f4abb8&fire=3f7390&currStreakLabel=b4c6d8&sideLabels=8b949e&dates=8b949e&currStreakNum=e6e6e6&sideNums=e6e6e6&hide_border=true" />
     <img height="165" src="https://streak-stats.demolab.com?user=reiabaid&hide_border=true" />
   </picture>
 </div>
