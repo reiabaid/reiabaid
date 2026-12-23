@@ -87,13 +87,13 @@
 ### `03` / stack
 
 <div align="center">
-  <img width="100%" src="assets/stack.svg" alt="python, java, javascript, go, opencv, yolo, rag, fastapi, react, postgresql, mysql, mongodb, docker, cloudflare, git, github actions" />
+  <img width="543" src="assets/stack.svg" alt="python, java, javascript, go, opencv, yolo, rag, fastapi, react, postgresql, mysql, mongodb, docker, cloudflare, git, github actions" />
 </div>
 
 ### `04` / activity
 
 <div align="center">
-  <img width="100%" src="assets/activity.svg" alt="contributions over the last 6 months" />
+  <img width="100%" src="assets/activity.svg" alt="contributions per month over the last 12 months" />
 </div>
 
 ### `05` / stats

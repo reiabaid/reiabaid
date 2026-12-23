@@ -1,13 +1,12 @@
-"""Draw assets/activity.svg: weekly contributions over the last 6 months."""
+"""Draw assets/activity.svg: contributions per month over the last 12 months."""
 import datetime as dt
 import pathlib
 import re
 import urllib.request
 
 USER = 'reiabaid'
-WEEKS = 26
-W, H = 900, 260
-LEFT, RIGHT, TOP, BASE = 56, 872, 56, 180
+W, H = 900, 300
+LEFT, RIGHT, TOP, BASE = 62, 874, 66, 244
 
 req = urllib.request.Request(f'https://github.com/users/{USER}/contributions', headers={'User-Agent': 'profile-readme'})
 page = urllib.request.urlopen(req, timeout=30).read().decode()
@@ -22,40 +21,50 @@ if not days:
     raise SystemExit('no contribution data found, keeping the old graph')
 
 end = max(days)
-start = end - dt.timedelta(days=WEEKS * 7 - 1)
-weeks = [sum(days.get(start + dt.timedelta(days=i * 7 + d), 0) for d in range(7)) for i in range(WEEKS)]
-peak = max(max(weeks), 1)
+months = []
+y, m = end.year, end.month
+for _ in range(12):
+    months.insert(0, (y, m))
+    y, m = (y, m - 1) if m > 1 else (y - 1, 12)
+values = [sum(n for d, n in days.items() if (d.year, d.month) == k) for k in months]
 
-pts = [(LEFT + i * (RIGHT - LEFT) / (WEEKS - 1), BASE - v / peak * (BASE - TOP)) for i, v in enumerate(weeks)]
+step = max(1, -(-max(values) // 4))
+step = next((s for s in (1, 2, 5, 10, 20, 25, 50, 100, 200, 250) if s >= step), step)
+top = step * max(1, -(-max(values) // step))
+
+
+def y_of(v):
+    return BASE - v / top * (BASE - TOP)
+
+
+def text(x, y, s, anchor='middle', size=13, color='#a9bacd'):
+    return f'<text x="{x:.1f}" y="{y:.1f}" text-anchor="{anchor}" font-size="{size}" fill="{color}">{s}</text>'
+
+
+pts = [(LEFT + 24 + i * (RIGHT - LEFT - 48) / 11, y_of(v)) for i, v in enumerate(values)]
 line = f'M{pts[0][0]:.1f},{pts[0][1]:.1f}'
-for i in range(WEEKS - 1):
-    a, b, c, d = pts[max(i - 1, 0)], pts[i], pts[i + 1], pts[min(i + 2, WEEKS - 1)]
-    # smooth curve, clamped so it never dips below zero
-    c1 = (b[0] + (c[0] - a[0]) / 6, min(b[1] + (c[1] - a[1]) / 6, BASE))
-    c2 = (c[0] - (d[0] - b[0]) / 6, min(c[1] - (d[1] - b[1]) / 6, BASE))
-    line += f' C{c1[0]:.1f},{c1[1]:.1f} {c2[0]:.1f},{c2[1]:.1f} {c[0]:.1f},{c[1]:.1f}'
+for a, b in zip(pts, pts[1:]):
+    mid = (a[0] + b[0]) / 2  # flat at every point, so the curve never overshoots
+    line += f' C{mid:.1f},{a[1]:.1f} {mid:.1f},{b[1]:.1f} {b[0]:.1f},{b[1]:.1f}'
 
-mid = start + dt.timedelta(days=WEEKS * 7 // 2)
 grid = ''.join(
-    f'<line x1="{LEFT}" y1="{y}" x2="{RIGHT}" y2="{y}" stroke="#1b2a3d"/><text x="{LEFT - 10}" y="{y + 4}" text-anchor="end">{v}</text>'
-    for v, y in ((peak, TOP), (round(peak / 2), (TOP + BASE) / 2), (0, BASE)))
+    f'<line x1="{LEFT}" x2="{RIGHT}" y1="{y_of(v):.1f}" y2="{y_of(v):.1f}" stroke="#25374f" stroke-dasharray="2 4"/>'
+    + text(LEFT - 10, y_of(v) + 4, v, 'end') for v in range(0, top + 1, step))
+marks = ''
+for (x, y), (yr, mo), v in zip(pts, months, values):
+    marks += f'<circle cx="{x:.1f}" cy="{y:.1f}" r="4.5" fill="#f4f7fa"/>'
+    marks += text(x, BASE + 22, f'{dt.date(yr, mo, 1):%b}')
+    if v:
+        marks += text(x, y - 10, v, color='#f4f7fa')
 
-svg = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" role="img" aria-label="{sum(weeks)} contributions over 6 months">
-<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4abb8" stop-opacity=".35"/><stop offset="1" stop-color="#f4abb8" stop-opacity="0"/></linearGradient></defs>
-<style>text{{font-family:'Segoe UI',Helvetica,Arial,sans-serif;font-size:12px;fill:#8497ad}}</style>
-<rect width="{W}" height="{H}" rx="6" fill="#0b1420"/>
-<text x="24" y="30" style="font-size:14px;letter-spacing:1px">IMPACT TIMELINE</text>
-{grid}
-<path d="{line} L{RIGHT},{BASE} L{LEFT},{BASE} Z" fill="url(#g)"/>
-<path d="{line}" fill="none" stroke="#f4abb8" stroke-width="2.5" stroke-linecap="round"/>
-<text x="{LEFT}" y="200">{start:%Y-%m}</text>
-<text x="{(LEFT + RIGHT) / 2}" y="200" text-anchor="middle">{mid:%Y-%m}</text>
-<text x="{RIGHT}" y="200" text-anchor="end">{end:%Y-%m}</text>
-<text x="24" y="230" style="font-size:18px;font-weight:bold;fill:#f4f7fa">{sum(weeks)}</text>
-<text x="24" y="247">contributions over 6mo</text>
-</svg>'''
+title = f'contributions per month, last 12 months ({sum(values)} total)'
+svg = (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" role="img" aria-label="{title}" '
+       f'font-family="Segoe UI,Helvetica,Arial,sans-serif"><rect width="{W}" height="{H}" rx="6" fill="#0b1420"/>'
+       + text(W / 2, 32, title, size=17, color='#f4f7fa') + grid
+       + f'<path d="{line} L{pts[-1][0]:.1f},{BASE} L{pts[0][0]:.1f},{BASE}Z" fill="#f4abb8" fill-opacity=".10"/>'
+       + f'<path d="{line}" fill="none" stroke="#f4abb8" stroke-width="3"/>' + marks + '</svg>')
 
 out = pathlib.Path(__file__).parent / 'assets'
 out.mkdir(exist_ok=True)
 (out / 'activity.svg').write_text(svg, encoding='utf-8')
-print(sum(weeks), peak, start, end)
+print(list(zip(months, values)))

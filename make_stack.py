@@ -58,7 +58,7 @@ def write(text, x, y, color):
     return ''.join(out)
 
 
-body, y = [], 20
+body, y, right = [], 20, 0
 for label, tools in STACK:
     body.append(write(label, 28, y + 9, '#f4abb8'))
     x = TAGS_X
@@ -70,10 +70,12 @@ for label, tools in STACK:
         body.append(f'<path d="M{x + 2},{y}h{w - 4}v2h2v28h-2v2h-{w - 4}v-2h-2v-28h2z" fill="#132236" stroke="#2f5672" stroke-width="1"/>')
         body.append(write(tool, x + PAD, y + 9, '#e6edf5'))
         x += w + 10
+        right = max(right, x - 10)
     y += 46
 
 names = ', '.join(t for _, tools in STACK for t in tools)
 H = y + 6
+W = right + 28  # crop to the longest row
 svg = (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" shape-rendering="crispEdges" role="img" aria-label="{names}">'
        f'<rect width="{W}" height="{H}" rx="6" fill="#0b1420"/>{"".join(body)}</svg>')
 out = pathlib.Path(__file__).parent / 'assets'
